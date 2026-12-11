@@ -56,7 +56,14 @@ export default buildConfig({
   globals: [Site, Programme],
   editor: lexicalEditor(),
   db: dbUri.startsWith('postgres')
-    ? postgresAdapter({ pool: { connectionString: dbUri, ssl: dbUri.includes('sslmode=require') ? { rejectUnauthorized: false } : undefined } })
+    ? postgresAdapter({
+        // Hosted Postgres (Supabase pooler, Neon…) presents a chain Node does not trust by default; `sslmode=` in the
+        // URI would force verify-full, so it is removed and SSL is configured explicitly. Local Postgres: no SSL.
+        pool: {
+          connectionString: dbUri.replace(/[?&]sslmode=[^&]*/, '').replace(/\?$/, ''),
+          ssl: /localhost|127\.0\.0\.1/.test(dbUri) ? undefined : { rejectUnauthorized: false },
+        },
+      })
     : sqliteAdapter({ client: { url: dbUri } }),
   sharp,
   plugins: useS3
