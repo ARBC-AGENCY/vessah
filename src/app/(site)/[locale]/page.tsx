@@ -133,7 +133,7 @@ export default async function Home({ params }: P) {
           </Reveal>
           {/* portrait anchored to the right edge of the viewport, larger, bottom-aligned */}
           <div className="relative self-end h-[70vw] max-h-[460px] lg:h-auto lg:max-h-none lg:min-h-[680px] xl:min-h-[780px] -mr-[var(--gutter)] lg:-mr-[max(var(--gutter),calc((100vw-80rem)/2))] 3xl:-mr-[max(var(--gutter),calc((100vw-90rem)/2))]">
-            <Image src="/images/portrait-wave.webp" alt={d.home.portraitAlt} width={1152} height={1274} sizes="(min-width:1024px) 48vw, 100vw" className="absolute bottom-0 right-0 h-full w-auto max-w-none object-contain object-bottom" />
+            <Image src="/images/portrait-wave.webp" alt={d.home.portraitAlt} width={1163} height={1274} sizes="(min-width:1024px) 48vw, 100vw" className="absolute bottom-0 right-0 h-full w-auto max-w-none object-contain object-bottom" />
           </div>
         </div>
       </section>

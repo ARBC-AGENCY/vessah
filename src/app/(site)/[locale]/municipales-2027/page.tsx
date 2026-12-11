@@ -24,7 +24,7 @@ export default async function Municipales({ params }: P) {
   const hasIt = prog.titre?.includes(d.heroIt2)
   return (
     <>
-      <PageHero chip={d.chip} title={hasIt ? prog.titre!.replace(d.heroIt2, '|') : d.heroTitre} it={hasIt ? d.heroIt2 : d.heroIt} intro={prog.intro || undefined} image={{ src: '/images/portrait-wave.webp', alt: 'Mohamed Vessah', w: 1152, h: 1274 }} tall />
+      <PageHero chip={d.chip} title={hasIt ? prog.titre!.replace(d.heroIt2, '|') : d.heroTitre} it={hasIt ? d.heroIt2 : d.heroIt} intro={prog.intro || undefined} image={{ src: '/images/portrait-wave.webp', alt: 'Mohamed Vessah', w: 1163, h: 1274 }} tall />
       <section className="bg-white">
         <div className="wrap section">
           {prog.engagement && (
