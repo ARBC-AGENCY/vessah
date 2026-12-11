@@ -1,0 +1,38 @@
+/* Admin theming — campaign navy / gold on the light Payload theme */
+:root {
+  --theme-success-50: #eef1fe;  --theme-success-100: #d9e1fb; --theme-success-200: #b7c6f5;
+  --theme-success-300: #8aa4ea; --theme-success-400: #4f74d9; --theme-success-500: #1f5fd2;
+  --theme-success-600: #1a4bb0; --theme-success-700: #1d265a; --theme-success-800: #161d37;
+  --theme-success-900: #10152a; --theme-success-950: #0a0d1a;
+  --theme-elevation-0: #ffffff; --theme-elevation-50: #f6f7fb; --theme-elevation-100: #eef1fe;
+  --theme-elevation-150: #e4e8f5; --theme-elevation-200: #d9dee9;
+  --theme-text: #151b31;
+  --color-base-800: #1d265a;
+  --style-radius-m: 6px;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[data-theme="light"] { color-scheme: light; }
+body { font-family: var(--font-body); }
+
+/* Login screen */
+.login { background: linear-gradient(160deg, #1d265a 0%, #1a366e 60%, #1f5fd2 100%); }
+.login .template-minimal__wrap { background: #fff; border-radius: 16px; padding: 48px 40px; box-shadow: 0 40px 80px -30px rgba(21, 27, 49, .55); }
+.login .graphic-logo { margin-bottom: 8px; }
+.login .form-submit .btn { background: #1d265a; border-color: #1d265a; }
+.login .form-submit .btn:hover { background: #1f5fd2; border-color: #1f5fd2; }
+
+/* Nav */
+.nav { background: #f6f7fb; border-right: 1px solid #e4e8f5; }
+.nav__link { color: #1d265a; font-weight: 500; }
+.nav__link--active, .nav__link:hover { color: #1f5fd2; }
+.nav-group__toggle { color: #6b7390; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
+
+/* Buttons & accents */
+.btn--style-primary { background: #1d265a; border-color: #1d265a; }
+.btn--style-primary:hover { background: #1f5fd2; border-color: #1f5fd2; }
+.pill--style-success, .status--published { background: #fbbd0b; color: #1d265a; }
+.collection-list .table a { color: #1d265a; }
+h1, h2, h3 { letter-spacing: -0.01em; }
+
+/* Password reset by e-mail is disabled (admins reset from the dashboard) */
+.login a[href*="forgot"] { display: none; }

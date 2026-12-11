@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1d265a;
+  --color-deep: #161d37;
+  --color-royal: #1a366e;
+  --color-blue: #1f5fd2;
+  --color-gold: #fbbd0b;
+  --color-gold-deep: #eab61d;
+  --color-ice: #eef1fe;
+  --color-ink: #151b31;
+  --color-mist: #6b7390;
+  --font-sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-ogg), Georgia, serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --breakpoint-3xl: 112rem;
+}
+
+/* ───────── Type scale & rhythm (one system for every page) ─────────
+   display  : page heroes            clamp 38 → 76 px
+   h2       : section titles         clamp 30 → 54 px
+   h3       : card / block titles    clamp 20 → 28 px
+   lead     : hero / section intro   clamp 16 → 19 px
+   body     : 15 → 17 px             small: 13 → 14 px   label: 11 px caps
+   section padding : clamp 64 → 128 px                     gutter: clamp 20 → 72 px */
+:root {
+  --t-display: clamp(2.375rem, 1.6rem + 3.3vw, 4.75rem);
+  --t-h2: clamp(1.875rem, 1.3rem + 2.4vw, 3.375rem);
+  --t-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  --t-lead: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+  --t-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --t-small: clamp(0.8125rem, 0.8rem + 0.1vw, 0.875rem);
+  --s-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --s-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 4.5rem);
+  --header-h: 5.5rem;
+}
+
+html { scroll-behavior: auto; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body { @apply bg-white text-ink font-sans antialiased; font-size: var(--t-body); line-height: 1.6; overflow-x: clip; }
+
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.04; text-wrap: balance; }
+.t-display { font-size: var(--t-display); }
+.t-h2 { font-size: var(--t-h2); }
+.t-h3 { font-size: var(--t-h3); line-height: 1.2; }
+.t-lead { font-size: var(--t-lead); line-height: 1.55; }
+.t-body { font-size: var(--t-body); }
+.t-small { font-size: var(--t-small); line-height: 1.5; }
+.t-label { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.it { font-family: var(--font-serif); font-style: italic; font-weight: 500; letter-spacing: 0; }
+
+.wrap { width: min(80rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+@media (min-width: 112rem) { .wrap { width: min(90rem, 100% - 2 * var(--gutter)); } }
+.section { padding-block: var(--s-section); }
+
+.chip { @apply inline-block bg-navy text-white; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.55rem 1rem; }
+.chip-blue { @apply bg-blue; }
+
+/* ───────── Buttons: background sweeps in from the left, arrow nudges. No jumping. ───────── */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  padding: 0.85rem 1.5rem; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: color 0.5s var(--ease-out-expo);
+}
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: translateX(-101%); transition: transform 0.6s var(--ease-out-expo); }
+.btn:hover::before, .btn:focus-visible::before { transform: translateX(0); }
+.btn svg { transition: transform 0.5s var(--ease-out-expo); }
+.btn:hover svg { transform: translateX(4px); }
+.btn-gold { background: #fbbd0b; color: #1d265a; } .btn-gold::before { background: #1d265a; } .btn-gold:hover { color: #fff; }
+.btn-blue { background: #1f5fd2; color: #fff; } .btn-blue::before { background: #1d265a; }
+.btn-navy { background: #1d265a; color: #fff; } .btn-navy::before { background: #fbbd0b; } .btn-navy:hover { color: #1d265a; }
+.btn-outline { background: transparent; color: currentColor; box-shadow: inset 0 0 0 1px currentColor; } .btn-outline::before { background: #fbbd0b; } .btn-outline:hover { color: #1d265a; box-shadow: inset 0 0 0 1px #fbbd0b; }
+.btn-light { background: #fff; color: #1d265a; } .btn-light::before { background: #1d265a; } .btn-light:hover { color: #fff; }
+
+/* Header pills (frosted) */
+.pill { border-radius: 999px; border: 1px solid transparent; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: background-color 0.5s, border-color 0.5s, color 0.5s, box-shadow 0.5s; }
+.pill-on-dark { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); }
+.pill-on-light { background: rgba(255,255,255,0.72); border-color: rgba(21,27,49,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 10px 30px -14px rgba(21,27,49,0.25); }
+.u-link { position: relative; }
+.u-link::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%; background: #fbbd0b; transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease-out-expo); }
+.u-link:hover::after, .u-link.is-active::after { transform: scaleX(1); transform-origin: left; }
+
+/* Rich text */
+.prose-site :is(h2, h3) { @apply text-navy mt-8 mb-3; }
+.prose-site h2 { font-size: var(--t-h3); }
+.prose-site h3 { font-size: 1.15rem; }
+.prose-site p { @apply mb-4 text-ink/85; }
+.prose-site ul { @apply list-disc pl-6 mb-4; }
+.prose-site ol { @apply list-decimal pl-6 mb-4; }
+.prose-site a { @apply text-blue underline underline-offset-4; }
+.prose-site blockquote { @apply border-l-4 border-gold pl-5 my-6 text-navy; font-family: var(--font-serif); font-style: italic; font-size: var(--t-h3); }
+
+/* Marquee */
+.marquee { overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Map dots background for inner heroes */
+.dots { background-image: radial-gradient(rgba(255,255,255,0.14) 1.2px, transparent 1.3px); background-size: 22px 22px; }
+
+:focus-visible { outline: 3px solid #fbbd0b; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
