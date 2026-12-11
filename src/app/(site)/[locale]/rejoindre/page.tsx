@@ -21,7 +21,7 @@ export default async function Rejoindre({ params }: P) {
   const wa = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(locale === 'en' ? 'Hello, I would like to join Mohamed Vessah’s campaign.' : 'Bonjour, je souhaite rejoindre la campagne de Mohamed Vessah.')}` : null
   return (
     <>
-      <PageHero chip={d.chip} title={d.heroTitre} it={d.heroIt} intro={d.intro} image={{ src: '/images/portrait-wave.webp', alt: 'Mohamed Vessah', w: 1600, h: 1653 }} />
+      <PageHero chip={d.chip} title={d.heroTitre} it={d.heroIt} intro={d.intro} image={{ src: '/images/portrait-wave.webp', alt: 'Mohamed Vessah', w: 1152, h: 1274 }} />
       <section className="bg-ice">
         <div className="wrap section grid lg:grid-cols-[1fr_360px] gap-10 lg:gap-16 items-start">
           <Reveal className="bg-white p-6 lg:p-10 shadow-[0_30px_60px_-40px_rgba(21,27,49,.35)]"><CitizenForm defaultType="rejoindre" labels={d.form} confHref={L(locale, '/confidentialite')} /></Reveal>

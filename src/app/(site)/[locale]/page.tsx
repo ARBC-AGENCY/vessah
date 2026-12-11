@@ -122,8 +122,8 @@ export default async function Home({ params }: P) {
       {/* ───────── MUNICIPALES 2027 ───────── */}
       <section data-theme="dark" className="relative bg-navy text-white overflow-hidden">
         <Image src="/images/muni-bg.webp" alt="" fill sizes="100vw" className="object-cover opacity-90" />
-        <div className="wrap relative lg:pr-[50%]">
-          <Reveal className="section max-w-xl lg:py-[clamp(4rem,6vw,8rem)]">
+        <div className="wrap relative grid lg:grid-cols-[1fr_0.85fr] gap-6 lg:gap-10 items-end">
+          <Reveal className="section max-w-xl">
             <Chip blue>{d.home.muniChip}</Chip>
             <Title light it={d.home.muniIt} className="mt-7">{d.home.muniTitre}</Title>
             <p className="mt-7 t-small text-white/80 leading-relaxed">{d.home.muniP1}</p>
@@ -131,10 +131,10 @@ export default async function Home({ params }: P) {
             {prog.engagement && <blockquote className="mt-8 bg-white text-navy p-6 lg:p-8 t-lead font-medium max-w-md">{prog.engagement}</blockquote>}
             <TLink href={L(locale, '/municipales-2027')} className="btn btn-gold mt-9">{d.home.muniBtn} <Arrow /></TLink>
           </Reveal>
-        </div>
-        {/* portrait: full section height on desktop (top edge to bottom edge), anchored to the right edge of the viewport */}
-        <div className="relative h-[80vw] max-h-[520px] lg:absolute lg:inset-y-0 lg:right-0 lg:left-[46%] lg:h-auto lg:max-h-none">
-          <Image src="/images/portrait-wave.webp" alt={d.home.portraitAlt} width={1600} height={1653} sizes="(min-width:1024px) 55vw, 100vw" className="absolute inset-0 h-full w-full object-contain object-right-bottom" />
+          {/* portrait anchored to the right edge of the viewport, larger, bottom-aligned */}
+          <div className="relative self-end h-[70vw] max-h-[460px] lg:h-auto lg:max-h-none lg:min-h-[680px] xl:min-h-[780px] -mr-[var(--gutter)] lg:-mr-[max(var(--gutter),calc((100vw-80rem)/2))] 3xl:-mr-[max(var(--gutter),calc((100vw-90rem)/2))]">
+            <Image src="/images/portrait-wave.webp" alt={d.home.portraitAlt} width={1152} height={1274} sizes="(min-width:1024px) 48vw, 100vw" className="absolute bottom-0 right-0 h-full w-auto max-w-none object-contain object-bottom" />
+          </div>
         </div>
       </section>
 

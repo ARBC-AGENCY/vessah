@@ -11,7 +11,7 @@ import { getSite } from '@/lib/data'
 import { getDict, isLocale, locales, type Locale } from '@/i18n'
 
 /**
- * Typography: the mockup uses Metropolis (sans) + Ogg Bold Italic (display cut) for the italic accents.
+ * Typography: the mockup uses Metropolis (sans) + Ogg (italic accents).
  * Metropolis is not on Google Fonts: drop its .woff2 files in src/fonts/ and point `sans` at them.
  * Until then Plus Jakarta Sans, self-hosted (no request to Google: CSP font-src 'self').
  */
@@ -24,8 +24,8 @@ const sans = localFont({
 })
 const ogg = localFont({
   src: [
-    { path: '../../../fonts/Ogg-BoldItalic.otf', weight: '700', style: 'italic' },
-    { path: '../../../fonts/Ogg-Medium.otf', weight: '500', style: 'normal' },
+    { path: '../../../fonts/OggText-MediumItalic.otf', weight: '500', style: 'italic' },
+    { path: '../../../fonts/OggText-Medium.ttf', weight: '500', style: 'normal' },
   ],
   variable: '--font-ogg', display: 'swap',
 })
